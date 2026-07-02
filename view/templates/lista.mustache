@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{blocks.database-access.header.title}} — {{bundle}}</title>
+  {{#assets.inline_css}}
+  <style>
+  {{{content}}}
+  </style>
+  {{/assets.inline_css}}
+</head>
+<body class="dc-body">
+  <main class="dc-main">
+    <p class="dc-eyebrow">{{blocks.database-access.header.eyebrow}}</p>
+    <h1>{{blocks.database-access.header.title}} — <code>{{bundle}}</code></h1>
+    <p class="dc-count">{{total}} item(ns) publicados pelo Model.</p>
+
+    {{#has_items}}
+    <table class="dc-table">
+      <thead>
+        <tr><th>ID</th><th>Titulo</th><th>Body</th><th>Status</th><th>Criado</th></tr>
+      </thead>
+      <tbody>
+        {{#items}}
+        {{> database-access.node_row}}
+        {{/items}}
+      </tbody>
+    </table>
+    {{/has_items}}
+    {{^has_items}}
+    <p class="dc-empty">Nenhum conteudo encontrado neste bundle.</p>
+    {{/has_items}}
+
+    <p class="dc-footer">
+      View: TemplateWizard (modulo <code>drupal-content</code>) ·
+      Controller: WorkflowCMS · Model: DrupalPascal ·
+      JSON: <a href="/drupal/content.json?bundle={{bundle}}"><code>/drupal/content.json</code></a>
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+routes:
+  - id: database_access.listar_html
+    path: /drupal/content
+    method: GET
+    type: page
+    workflow: database_access.listar
+    summary: Lista conteudo de um bundle do DrupalPascal em HTML
+    auth:
+      required: true
+      roles: ["administrator"]
+    input:
+      query:
+        bundle:
+          type: string
+          required: false
+    response:
+      contentType: text/html
+
+  - id: database_access.meu_acesso
+    path: /drupal/access
+    method: GET
+    type: api
+    workflow: database_access.meu_acesso
+    summary: Roles e permissoes por bundle do usuario logado
+    auth:
+      required: true
+    input:
+      query:
+        bundle:
+          type: string
+          required: false
+    response:
+      contentType: application/json
+
+  - id: database_access.listar_json
+    path: /drupal/content.json
+    method: GET
+    type: api
+    workflow: database_access.listar
+    summary: Lista conteudo de um bundle do DrupalPascal em JSON
+    auth:
+      required: true
+      roles: ["administrator"]
+    input:
+      query:
+        bundle:
+          type: string
+          required: false
+    response:
+      contentType: application/json

@@ -1,0 +1,9 @@
+id: database-access
+enabled: true
+namespace: database_access
+# Centralizador de chamadas ao banco (DrupalPascal): CRUD de nodes por
+# bundle, schema, credenciais e roles/permissoes. Outros modulos devem
+# depender deste em vez de chamar o DrupalPascal direto.
+# (As rotas deste modulo usam bloco auth; o core exige o modulo auth em
+# runtime — sem declarar aqui para manter o grafo de dependencias aciclico.)
+dependencies: [session]

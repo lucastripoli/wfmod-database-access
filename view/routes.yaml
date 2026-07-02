@@ -1,0 +1,32 @@
+module: "database-access"
+base_route: "/database-access"
+templates_dir: "templates"
+partials_dir: "partials"
+
+data_blocks:
+  header:
+    data:
+      eyebrow: "DrupalPascal via WorkflowCMS"
+      title: "Conteudo do DrupalPascal"
+
+partials:
+  - name: "node_row"
+    template: "node-row.mustache"
+    css:
+      - "css/lista.css"
+
+routes:
+  # Renderizada pelo workflowcms via POST /render
+  # {"route":"/drupal-content/lista","data":{"bundle":...,"total":...,"items":[...]}}
+  - route: "/lista"
+    template: "lista.mustache"
+    public: true
+    cache_ttl: 0
+    data_blocks:
+      - "header"
+    partials:
+      - "node_row"
+    data:
+      bundle: "article"
+      total: 0
+      items: []
