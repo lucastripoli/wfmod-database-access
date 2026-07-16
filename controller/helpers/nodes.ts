@@ -1,12 +1,12 @@
 // CRUD de nodes por bundle + utilitarios que entendem o formato de node do
-// DrupalPascal. Uso por outros modulos (declare dependencies: [database-access]):
+// Yamato Database Runtime. Uso por outros modulos (declare dependencies: [database-access]):
 //
 //   import type { NodesApi } from "../../database-access/helpers/nodes";
 //   const nodes = context.helpers.database_access.nodes as unknown as NodesApi;
 //   const lista = await nodes.listNodes(context.env, token, "article");
 //   const plano = lista.data!.map(nodes.toPlain);
 //
-// Formato de node do DrupalPascal:
+// Formato de node do Yamato Database Runtime:
 //   { id, uuid, type, title, author_uid, created, changed, status, language,
 //     fields: { <campo>: [valores...] } }   (todo campo e um array — cardinality)
 // Escrita: { title, status, fields: { <campo>: <valor> } }

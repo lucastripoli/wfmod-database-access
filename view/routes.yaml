@@ -6,8 +6,8 @@ partials_dir: "partials"
 data_blocks:
   header:
     data:
-      eyebrow: "DrupalPascal via WorkflowCMS"
-      title: "Conteudo do DrupalPascal"
+      eyebrow: "Yamato Database Runtime via Yamato Workflow Runtime"
+      title: "Conteudo do Yamato Database Runtime"
 
 partials:
   - name: "node_row"
@@ -16,8 +16,8 @@ partials:
       - "css/lista.css"
 
 routes:
-  # Renderizada pelo workflowcms via POST /render
-  # {"route":"/drupal-content/lista","data":{"bundle":...,"total":...,"items":[...]}}
+  # Renderizada pelo runtime via POST /render
+  # {"route":"/database-access/lista","data":{"bundle":...,"total":...,"items":[...]}}
   - route: "/lista"
     template: "lista.mustache"
     public: true

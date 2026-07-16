@@ -1,4 +1,4 @@
-// Cliente HTTP base para o DrupalPascal (Model). Todos os acessos ao banco
+// Cliente HTTP base para o Yamato Database Runtime (Model). Todos os acessos ao banco
 // passam por aqui — os demais helpers deste modulo (nodes, access) e
 // qualquer modulo consumidor usam este request em vez de fetch direto.
 function asObject(value: unknown): Record<string, unknown> {
@@ -8,7 +8,7 @@ function asObject(value: unknown): Record<string, unknown> {
 export interface DbEnv {
   baseUrl: string;
   defaultBundle: string;
-  templateWizardUrl: string;
+  templateUrl: string;
   templateRoute: string;
 }
 
@@ -22,11 +22,11 @@ export interface DbResponse<T = unknown> {
 export function resolveDbEnv(env: Record<string, unknown>): DbEnv {
   const config = asObject(env.databaseAccess);
   return {
-    baseUrl: String(config.baseUrl ?? "") || process.env.DRUPALPASCAL_URL || "http://127.0.0.1:8080",
+    baseUrl: String(config.baseUrl ?? "") || process.env.YAMATO_DATABASE_URL || "http://127.0.0.1:8080",
     defaultBundle: String(config.defaultBundle ?? "article"),
-    templateWizardUrl:
-      String(config.templateWizardUrl ?? "") || process.env.TEMPLATEWIZARD_URL || "http://127.0.0.1:8080",
-    templateRoute: String(config.templateRoute ?? "/drupal-content/lista"),
+    templateUrl:
+      String(config.templateUrl ?? "") || process.env.YAMATO_TEMPLATE_URL || "http://127.0.0.1:8080",
+    templateRoute: String(config.templateRoute ?? "/database-access/lista"),
   };
 }
 

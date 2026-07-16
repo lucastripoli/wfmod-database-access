@@ -23,7 +23,7 @@ export default defineWorkflow({
       const { token } = await current.requireModelToken(context.env, context.headers.cookie);
       const userAccess = await access.getUserAccess(context.env, token);
       if (!userAccess) {
-        throw new Error("Token da sessao invalido no DrupalPascal; refaca o login");
+        throw new Error("Token da sessao invalido no Yamato Database Runtime; refaca o login");
       }
 
       const bundle = String(context.query.bundle ?? config.defaultBundle);

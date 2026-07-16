@@ -1,8 +1,8 @@
 databaseAccess:
-  # baseUrl vazio -> env DRUPALPASCAL_URL (injetada pela stack); fora de
+  # baseUrl vazio -> env YAMATO_DATABASE_URL (injetada pela stack); fora de
   # container cai no default http://127.0.0.1:8080
   baseUrl: ""
   defaultBundle: article
-  # View da listagem de exemplo (TemplateWizard, POST /render)
-  templateWizardUrl: ""
+  # View da listagem de exemplo (Yamato Template Wizard, POST /render)
+  templateUrl: ""
   templateRoute: /database-access/lista

@@ -1,10 +1,10 @@
 routes:
   - id: database_access.listar_html
-    path: /drupal/content
+    path: /database/content
     method: GET
     type: page
     workflow: database_access.listar
-    summary: Lista conteudo de um bundle do DrupalPascal em HTML
+    summary: Lista conteudo de um bundle do Yamato Database Runtime em HTML
     auth:
       required: true
       roles: ["administrator"]
@@ -17,7 +17,7 @@ routes:
       contentType: text/html
 
   - id: database_access.meu_acesso
-    path: /drupal/access
+    path: /database/access
     method: GET
     type: api
     workflow: database_access.meu_acesso
@@ -33,11 +33,11 @@ routes:
       contentType: application/json
 
   - id: database_access.listar_json
-    path: /drupal/content.json
+    path: /database/content.json
     method: GET
     type: api
     workflow: database_access.listar
-    summary: Lista conteudo de um bundle do DrupalPascal em JSON
+    summary: Lista conteudo de um bundle do Yamato Database Runtime em JSON
     auth:
       required: true
       roles: ["administrator"]
