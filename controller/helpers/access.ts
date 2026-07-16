@@ -1,6 +1,6 @@
-// Roles e permissoes por bundle do DrupalPascal.
+// Roles e permissoes por bundle do Yamato Database Runtime.
 //
-// O DrupalPascal nomeia permissoes de conteudo assim (uBundleService.pas):
+// O Yamato Database Runtime nomeia permissoes de conteudo assim (uBundleService.pas):
 //   "<op> <bundle> content"        ex.: "view article content"
 //   "<op> own <bundle> content"    ex.: "modify own article content"
 // com op em: view | create | modify | delete (create nao tem variante own).

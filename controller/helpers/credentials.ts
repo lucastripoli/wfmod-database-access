@@ -1,4 +1,4 @@
-// Autenticacao de credenciais no DrupalPascal (POST /login).
+// Autenticacao de credenciais no Yamato Database Runtime (POST /login).
 // Unico ponto da stack que troca usuario/senha por JWT do Model — o modulo
 // login (e qualquer outro fluxo de autenticacao) consome daqui.
 //

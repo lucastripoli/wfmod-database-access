@@ -34,7 +34,7 @@ export default defineWorkflow({
 
       const result = await nodes.listNodes(context.env, token, bundle);
       if (result.status === 401) {
-        throw new Error("Token da sessao expirado ou invalido no DrupalPascal; refaca o login");
+        throw new Error("Token da sessao expirado ou invalido no Yamato Database Runtime; refaca o login");
       }
       if (!result.ok || !result.data) {
         throw new Error(`Listagem de "${bundle}" falhou: ${result.error} (HTTP ${result.status})`);
@@ -68,8 +68,8 @@ export default defineWorkflow({
         return;
       }
 
-      // View: TemplateWizard renderiza (POST /render)
-      const response = await fetch(`${config.templateWizardUrl}/render`, {
+      // View: Yamato Template Wizard renderiza (POST /render)
+      const response = await fetch(`${config.templateUrl}/render`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
@@ -83,7 +83,7 @@ export default defineWorkflow({
         }),
       });
       if (!response.ok) {
-        throw new Error(`TemplateWizard /render falhou: HTTP ${response.status} (${await response.text()})`);
+        throw new Error(`Yamato Template Wizard /render falhou: HTTP ${response.status} (${await response.text()})`);
       }
 
       context.output.html = await response.text();
